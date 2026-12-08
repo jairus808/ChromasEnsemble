@@ -7,6 +7,7 @@
   --color-mist: #f7f3eb;
   --color-canvas: #fffdfa;
   --color-forest: #2f6d4c;
+  --font-heading: "League Spartan", "Helvetica Neue", Arial, sans-serif;
   --font-display: "Playfair Display", "Garamond", serif;
   --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --shadow-soft: 0 18px 36px rgba(28, 28, 35, 0.1);
@@ -2245,4 +2246,698 @@ a:hover {
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+}
+
+/* ── Recent concert photo carousel ──── */
+
+.recent-concert {
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
+.recent-concert-header {
+  margin-bottom: 20px;
+}
+
+.fit-title-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.fit-title {
+  margin: 0;
+  line-height: 0.95;
+}
+
+.fit-title-text {
+  display: inline-block;
+  white-space: nowrap;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  font-size: 6cqi;
+  color: var(--color-ink);
+}
+
+.recent-concert-meta {
+  margin: 10px 0 0;
+  text-align: right;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.95rem, 2.2vw, 1.6rem);
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.recent-concert-link {
+  margin-top: 14px;
+  text-align: right;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+}
+
+.recent-concert-link a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.recent-concert-link a:hover {
+  color: var(--color-ember);
+}
+
+.photo-carousel {
+  position: relative;
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--color-ink);
+}
+
+.photo-carousel-viewport {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.photo-carousel-full,
+.concert-gallery-full {
+  width: 100%;
+}
+
+.photo-carousel-full .photo-carousel,
+.concert-gallery-full .photo-carousel {
+  border-radius: 0;
+}
+
+.photo-carousel-full .photo-carousel-viewport,
+.concert-gallery-full .photo-carousel-viewport {
+  width: 100%;
+  max-height: 88vh;
+}
+
+.concert-gallery-full {
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.concert-entry.has-gallery .concert-entry-inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.concert-entry-body {
+  min-width: 0;
+}
+
+.concert-entry.has-gallery .concert-entry-body {
+  max-width: 820px;
+}
+
+@media (min-width: 900px) {
+  .photo-carousel-full .photo-carousel-arrow,
+  .concert-gallery-full .photo-carousel-arrow {
+    width: 56px;
+    height: 56px;
+    font-size: 2.2rem;
+  }
+
+  .photo-carousel-full .photo-carousel-arrow.prev,
+  .concert-gallery-full .photo-carousel-arrow.prev {
+    left: clamp(16px, 3vw, 40px);
+  }
+
+  .photo-carousel-full .photo-carousel-arrow.next,
+  .concert-gallery-full .photo-carousel-arrow.next {
+    right: clamp(16px, 3vw, 40px);
+  }
+}
+
+.photo-carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+  pointer-events: none;
+}
+
+.photo-carousel-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.photo-carousel-img {
+  object-fit: cover;
+}
+
+.photo-carousel-img.is-contained {
+  object-fit: contain;
+}
+
+.photo-carousel-backdrop {
+  object-fit: cover;
+  filter: blur(28px) brightness(0.55);
+  transform: scale(1.15);
+}
+
+.photo-carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(12, 14, 24, 0.45);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 200ms ease, background 200ms ease;
+}
+
+.photo-carousel-arrow:hover,
+.photo-carousel-arrow:focus-visible {
+  opacity: 1;
+  background: rgba(12, 14, 24, 0.7);
+}
+
+.photo-carousel-arrow.prev {
+  left: 16px;
+}
+
+.photo-carousel-arrow.next {
+  right: 16px;
+}
+
+.photo-carousel-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.photo-carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease;
+}
+
+.photo-carousel-dot.is-active {
+  background: #fff;
+  transform: scale(1.25);
+}
+
+@media (max-width: 640px) {
+  .photo-carousel-viewport {
+    aspect-ratio: 4 / 3;
+  }
+
+  .photo-carousel-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-carousel-slide {
+    transition: none;
+  }
+}
+
+/* ── From Ashes teaser (season page) ──── */
+
+.ashes-teaser {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(80px, 14vh, 150px) 0 clamp(72px, 12vh, 130px);
+  background: #0b0908;
+  color: #e9e2d8;
+  scroll-margin-top: 96px;
+}
+
+.ashes-embers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 115%, rgba(216, 89, 63, 0.55), transparent 70%),
+    radial-gradient(ellipse 35% 30% at 18% 100%, rgba(240, 140, 60, 0.28), transparent 70%),
+    radial-gradient(ellipse 30% 25% at 85% 105%, rgba(180, 50, 30, 0.35), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% -10%, rgba(255, 255, 255, 0.05), transparent 70%);
+  animation: ashes-smolder 9s ease-in-out infinite alternate;
+}
+
+@keyframes ashes-smolder {
+  from {
+    opacity: 0.75;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-2%) scale(1.04);
+  }
+}
+
+.ashes-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+}
+
+.ashes-kicker {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 600;
+  font-size: clamp(0.85rem, 1.6vw, 1.15rem);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(233, 226, 216, 0.6);
+}
+
+.ashes-teaser .fit-title {
+  line-height: 0.85;
+}
+
+.ashes-teaser .fit-title-text {
+  letter-spacing: -0.02em;
+  color: transparent;
+  background: linear-gradient(180deg, #f3ece2 0%, #b9aea2 55%, #d8593f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.ashes-whisper {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  color: rgba(233, 226, 216, 0.72);
+}
+
+.ashes-lead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 20px 48px;
+}
+
+.ashes-conductor {
+  text-align: left;
+}
+
+.ashes-label {
+  margin: 0 0 6px;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #d8593f;
+}
+
+.ashes-name {
+  margin: 0;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 5.5vw, 4.4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #f3ece2;
+}
+
+.ashes-arc {
+  position: relative;
+  list-style: none;
+  margin: clamp(16px, 3vw, 32px) 0 0;
+  padding: clamp(28px, 4vw, 44px) 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+}
+
+.ashes-arc::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    rgba(233, 226, 216, 0.85) 0%,
+    rgba(233, 226, 216, 0.12) 50%,
+    #d8593f 100%
+  );
+}
+
+.ashes-movement {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+
+.ashes-movement p {
+  margin: 0;
+}
+
+.ashes-numeral {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 6vw, 4.8rem);
+  line-height: 0.9;
+  color: #f3ece2;
+}
+
+.ashes-numeral span {
+  font-size: clamp(0.8rem, 1.3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #d8593f;
+}
+
+.ashes-movement:nth-child(2) .ashes-numeral {
+  color: rgba(233, 226, 216, 0.38);
+}
+
+.ashes-mood {
+  margin-bottom: 14px !important;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: rgba(233, 226, 216, 0.6);
+}
+
+.ashes-composer {
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+  text-transform: uppercase;
+  line-height: 1;
+  color: #f3ece2;
+}
+
+.ashes-work {
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  color: rgba(233, 226, 216, 0.7);
+}
+
+.ashes-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 18px;
+  max-width: 220px;
+}
+
+.ashes-players span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(233, 226, 216, 0.55);
+}
+
+.ashes-movement:last-child .ashes-players span {
+  background: #d8593f;
+}
+
+.ashes-players.is-entering span {
+  opacity: calc(0.15 + var(--i) * 0.045);
+  animation: ashes-enter 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.25s);
+}
+
+@keyframes ashes-enter {
+  0%,
+  100% {
+    transform: scale(0.6);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+
+.ashes-quote {
+  margin: clamp(24px, 4vw, 48px) 0 0;
+  padding: 0;
+  max-width: 900px;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3.6vw, 2.8rem);
+  line-height: 1.1;
+  color: #f3ece2;
+}
+
+.ashes-note {
+  max-width: 760px;
+  border-top: 1px solid rgba(233, 226, 216, 0.16);
+  padding-top: 18px;
+}
+
+.ashes-note summary {
+  cursor: pointer;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(233, 226, 216, 0.75);
+}
+
+.ashes-note summary:hover {
+  color: #d8593f;
+}
+
+.ashes-note p {
+  margin: 16px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: rgba(233, 226, 216, 0.78);
+}
+
+.ashes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: clamp(12px, 2vw, 24px);
+}
+
+.ashes-footer p {
+  margin: 0;
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: rgba(233, 226, 216, 0.5);
+}
+
+.ashes-link {
+  font-family: var(--font-heading), "League Spartan", sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #f3ece2;
+  text-decoration: underline;
+  text-decoration-color: #d8593f;
+  text-underline-offset: 6px;
+}
+
+.ashes-link:hover {
+  color: #d8593f;
+}
+
+@media (max-width: 720px) {
+  .ashes-arc {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ashes-conductor {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ashes-embers,
+  .ashes-players.is-entering span {
+    animation: none;
+  }
+}
+
+/* ── Red-chalk dramatic backdrop (In Search of Enlightenment) ──── */
+
+.chalk-backdrop {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #120c0a;
+  color: #efe6da;
+}
+
+.chalk-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  background: url("/images/enlightenment-2026/red-chalk-backdrop.jpg") center 30% / cover no-repeat;
+  filter: blur(3px) sepia(0.35) saturate(1.35) brightness(0.6) contrast(1.15);
+}
+
+.chalk-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 75% 70% at 65% 40%, transparent 0%, rgba(14, 9, 8, 0.65) 100%),
+    linear-gradient(180deg, rgba(14, 9, 8, 0.55) 0%, rgba(14, 9, 8, 0.25) 45%, rgba(14, 9, 8, 0.92) 100%);
+}
+
+.chalk-backdrop .fit-title-text {
+  color: transparent;
+  background: linear-gradient(180deg, #f6eee4 0%, #e2c3aa 55%, #b8553d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.chalk-backdrop .recent-concert-meta {
+  color: #efe6da;
+}
+
+.chalk-backdrop .recent-concert-link a {
+  color: #efe6da;
+  text-decoration-color: #b8553d;
+}
+
+.chalk-backdrop .recent-concert-link a:hover {
+  color: #e2a184;
+}
+
+.recent-concert.chalk-backdrop {
+  padding-top: clamp(80px, 12vh, 140px);
+}
+
+.recent-concert.chalk-backdrop .recent-concert-header {
+  margin-bottom: clamp(48px, 7vw, 96px);
+}
+
+/* Season page: dramatic concert heading */
+
+.concert-entry.is-dramatic {
+  padding-top: 0;
+}
+
+.concert-hero {
+  padding: clamp(80px, 14vh, 150px) 0 clamp(56px, 9vh, 96px);
+}
+
+.concert-entry.is-dramatic .concert-entry-body {
+  max-width: none;
+}
+
+.concert-entry.is-dramatic .concert-badge.past {
+  align-self: flex-start;
+  background: rgba(239, 230, 218, 0.12);
+  color: #efe6da;
+}
+
+.concert-entry.is-dramatic .concert-date {
+  color: #e2a184;
+  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+}
+
+.concert-entry.is-dramatic .concert-venue,
+.concert-entry.is-dramatic .concert-summary {
+  color: rgba(239, 230, 218, 0.8);
+}
+
+.concert-entry.is-dramatic .concert-summary {
+  max-width: 680px;
+  font-size: clamp(1rem, 1.4vw, 1.12rem);
+}
+
+.concert-entry.is-dramatic .concert-gallery-full {
+  margin-top: 0;
+}
+
+/* ── In Search of Enlightenment: right-justified, answering From Ashes ──── */
+
+.recent-concert.chalk-backdrop .recent-concert-header,
+.recent-concert.chalk-backdrop .fit-title,
+.concert-entry.is-dramatic .concert-entry-body,
+.concert-entry.is-dramatic .fit-title {
+  text-align: right;
+}
+
+.concert-entry.is-dramatic .concert-entry-body {
+  align-items: flex-end;
+}
+
+.concert-entry.is-dramatic .concert-badge.past {
+  align-self: flex-end;
+}
+
+.concert-entry.is-dramatic .concert-summary {
+  margin-left: auto;
+}
+
+/* ── League Spartan on all large text ──── */
+
+h1,
+h2,
+h3,
+.hero-title,
+.hero-title-group .text,
+.nav-overlay-list a,
+.highlight-card span,
+.modal-card h3,
+.fit-title-text,
+.ashes-whisper,
+.ashes-name,
+.ashes-numeral,
+.ashes-composer,
+.ashes-quote,
+.recent-concert-meta {
+  font-family: var(--font-heading), "League Spartan", sans-serif !important;
+}
+
+.ashes-whisper {
+  font-style: normal;
+  font-weight: 500;
+}
+
+h1,
+h2,
+.hero-title,
+.hero-title-group .text,
+.season-page-header h1,
+.concert-entry-body h2,
+.fit-title-text,
+.ashes-name,
+.ashes-numeral,
+.ashes-composer,
+.ashes-quote {
+  font-weight: 700 !important;
 }

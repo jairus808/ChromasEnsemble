@@ -4,6 +4,10 @@ import { useState } from "react";
 import Link from "next/link";
 import { SiteHeader } from "./SiteHeader";
 import { InstagramReels } from "./InstagramReels";
+import { PhotoCarousel } from "./PhotoCarousel";
+import { FitTitle } from "./FitTitle";
+import { FromAshesTeaser } from "./FromAshesTeaser";
+import { enlightenmentCarouselPhotos } from "../data/concertPhotos";
 
 const instagramReelUrls = [
   "https://www.instagram.com/reel/DfqXPB0NkAV/",
@@ -25,8 +29,7 @@ const seasonPrograms: SeasonProgram[] = [
     slug: "in-search-of-enlightenment",
     details: "Sunday, November 15, 2026 · 8:00 PM · Cary Hall, DiMenna Center for Classical Music",
     description:
-      "Chromas opens its second season: Lucas Amory conducts Stravinsky's Suites for Small Orchestra, Haydn's Symphony No. 102, and Mozart's Sinfonia Concertante with Christina Nam, violin, and Andy Park, viola. All ticket proceeds support the Stuyvesant Science Olympiad team.",
-    ticketsUrl: "https://www.zeffy.com/ticketing/chromas-ensemble-enlightenment-concert",
+      "Chromas opened its second season: Lucas Amory conducted Stravinsky's Suites for Small Orchestra, Haydn's Symphony No. 102, and Mozart's Sinfonia Concertante with Christina Nam, violin, and Andy Park, viola. All ticket proceeds supported the Stuyvesant Science Olympiad team.",
   },
   {
     title: "Joyful Reflections",
@@ -120,14 +123,43 @@ export function MainLanding() {
           </div>
         </section>
 
+        <FromAshesTeaser />
+
+        <section
+          className="section recent-concert chalk-backdrop"
+          aria-labelledby="recent-concert-title"
+        >
+          <div className="container">
+            <header className="recent-concert-header">
+              <FitTitle id="recent-concert-title">In Search of Enlightenment</FitTitle>
+              <p className="recent-concert-meta">
+                Sunday, Nov. 15th, 2026
+                <br />
+                Cary Hall, DiMenna Center for Classical Music
+              </p>
+            </header>
+          </div>
+          <div className="photo-carousel-full">
+            <PhotoCarousel
+              photos={enlightenmentCarouselPhotos}
+              label="Photos from In Search of Enlightenment"
+            />
+          </div>
+          <div className="container">
+            <p className="recent-concert-link">
+              <Link href="/season-events#in-search-of-enlightenment">learn more...</Link>
+            </p>
+          </div>
+        </section>
+
         <section id="season" className="section season">
           <div className="container">
             <h2>Season &amp; Events</h2>
             <p className="lede">
-              <b>Fall 2026-Spring 2027 Season:</b> Our second season opens with{" "}
+              <b>Fall 2026-Spring 2027 Season:</b> Our second season opened with{" "}
               <b>In Search of Enlightenment</b> on Sunday, November 15 at Cary Hall,
-              DiMenna Center for Classical Music. Tickets are now available on Zeffy, and
-              all proceeds go directly to supporting the Stuyvesant Science Olympiad team.
+              DiMenna Center for Classical Music, with all ticket proceeds going directly
+              to the Stuyvesant Science Olympiad team.
               Thank you for making our inaugural season possible — sign up for our
               newsletter to stay tuned for many more exciting events!
             </p>

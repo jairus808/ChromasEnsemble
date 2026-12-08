@@ -2,6 +2,10 @@ import Image from "next/image";
 import { SiteHeader } from "../components/SiteHeader";
 import { ZeffyEmbed } from "../components/ZeffyEmbed";
 import { InstagramReels } from "../components/InstagramReels";
+import { PhotoCarousel } from "../components/PhotoCarousel";
+import { FromAshesTeaser } from "../components/FromAshesTeaser";
+import { FitTitle } from "../components/FitTitle";
+import { enlightenmentGalleryPhotos, type ConcertPhoto } from "../data/concertPhotos";
 
 type SeasonId = "2026-2027" | "2025-2026";
 
@@ -37,7 +41,19 @@ type ConcertInfo = {
   reelUrls?: string[];
   canvaEmbedUrl?: string;
   canvaViewUrl?: string;
+  /** Concert photos; shown as a full-width carousel once the concert is past */
+  gallery?: ConcertPhoto[];
+  /** Show `photo` as a full-width banner (for wide promotional artwork) */
+  photoIsBanner?: boolean;
+  /** Dark red-chalk backdrop and full-width title behind the concert heading */
+  dramatic?: boolean;
 };
+
+const ticketsOpen = (concert: ConcertInfo) =>
+  concert.status === "upcoming" && Boolean(concert.zeffyFormPath);
+
+const hasGallery = (concert: ConcertInfo) =>
+  !ticketsOpen(concert) && Boolean(concert.gallery?.length);
 
 // Seasons render in this order; each concert below is grouped under its season.
 const seasons: SeasonInfo[] = [
@@ -60,7 +76,8 @@ const concerts: ConcertInfo[] = [
     season: "2026-2027",
     number: "Concert III",
     slug: "in-search-of-enlightenment",
-    status: "upcoming",
+    status: "past",
+    gallery: enlightenmentGalleryPhotos,
     title: "In Search of Enlightenment",
     date: "November 15, 2026 · 8:00 PM",
     venue: "Cary Hall at the DiMenna Center for Classical Music, New York",
@@ -71,7 +88,8 @@ const concerts: ConcertInfo[] = [
       "Chromas opens its second season with a program in search of enlightenment directed by Lucas Amory and featuring Christina Nam, violin, and Andy Park, viola — with Stravinsky's Suites for Small Orchestra, Haydn's Symphony No. 102, and Mozart's Sinfonia Concertante.",
     programNote:
       "These works, each a product of restless curiosity and bold experimentation, embody the enlightenment spirit — and that same spirit inspired us to partner with the Stuyvesant Science Olympiad team for this concert. Just as the composers on this program pushed the boundaries of what music could be, these high-achieving high schoolers are pushing the boundaries of what they can discover. Your support matters: all ticket proceeds go directly to funding their journey to compete in competitions and develop their pre-college careers in STEM. Come for the music, and leave having invested in the next generation of curious minds.",
-    zeffyFormPath: "/embed/ticketing/chromas-ensemble-enlightenment-concert",
+    photoIsBanner: true,
+    dramatic: true,
     benefit: {
       eyebrow: "A concert for a cause",
       heading: "Every ticket funds young scientists",
@@ -81,8 +99,10 @@ const concerts: ConcertInfo[] = [
       "https://www.instagram.com/reel/DfqXPB0NkAV/",
       "https://www.instagram.com/reel/DfftfwOvsci/",
     ],
-    // No canvaEmbedUrl yet — the page shows a "program coming soon" card
-    // with links to previous programs until the new program is designed.
+    canvaEmbedUrl:
+      "https://www.canva.com/design/DAHauhM5_5Q/1LJrT__aWEdjhQwySpnM7g/view?embed",
+    canvaViewUrl:
+      "https://www.canva.com/design/DAHauhM5_5Q/1LJrT__aWEdjhQwySpnM7g/view?utm_content=DAHauhM5_5Q&utm_campaign=designshare&utm_medium=embeds&utm_source=link",
   },
   {
     season: "2025-2026",
@@ -147,22 +167,31 @@ export default function SeasonEventsPage() {
                 </div>
               </header>
 
+              {season.id === "2026-2027" && <FromAshesTeaser />}
+
               <div className="concerts-list">
                 {seasonConcerts.map((concert, index) => (
                   <section
                     key={concert.slug}
                     id={concert.slug}
                     className={`concert-entry ${concert.status}${
-                      concert.zeffyFormPath ? " has-tickets" : ""
+                      ticketsOpen(concert) ? " has-tickets" : ""
+                    }${hasGallery(concert) ? " has-gallery" : ""}${
+                      concert.dramatic ? " is-dramatic" : ""
                     }${index % 2 !== 0 ? " flipped" : ""}`}
                   >
+                    <div className={concert.dramatic ? "concert-hero chalk-backdrop" : undefined}>
                     <div className="container concert-entry-inner">
                       <div className="concert-entry-body">
                         <span className={`concert-badge ${concert.status}`}>
                           {concert.number} ·{" "}
                           {concert.status === "past" ? "Past" : "Upcoming"}
                         </span>
-                        <h2>{concert.title}</h2>
+                        {concert.dramatic ? (
+                          <FitTitle>{concert.title}</FitTitle>
+                        ) : (
+                          <h2>{concert.title}</h2>
+                        )}
                         <p className="concert-date">{concert.date}</p>
                         <p className="concert-venue">{concert.venue}</p>
                         <p className="concert-summary">{concert.summary}</p>
@@ -221,7 +250,7 @@ export default function SeasonEventsPage() {
                         )}
                       </div>
 
-                      {concert.zeffyFormPath ? (
+                      {ticketsOpen(concert) && concert.zeffyFormPath ? (
                         <div className="concert-entry-tickets">
                           <p className="events-eyebrow">Tickets</p>
                           <h3>Reserve your seats</h3>
@@ -230,7 +259,7 @@ export default function SeasonEventsPage() {
                             title={`${concert.title} tickets — powered by Zeffy`}
                           />
                         </div>
-                      ) : (
+                      ) : hasGallery(concert) ? null : (
                         <div className="concert-entry-visual">
                           <Image
                             src={concert.photo}
@@ -242,6 +271,16 @@ export default function SeasonEventsPage() {
                         </div>
                       )}
                     </div>
+                    </div>
+
+                    {hasGallery(concert) && concert.gallery && (
+                      <div className="concert-gallery-full">
+                        <PhotoCarousel
+                          photos={concert.gallery}
+                          label={`Photos from ${concert.title}`}
+                        />
+                      </div>
+                    )}
 
                     {concert.benefit && (
                       <div className="concert-benefit">
@@ -254,7 +293,7 @@ export default function SeasonEventsPage() {
                             <p className="concert-benefit-text">
                               {concert.benefit.text}
                             </p>
-                            {concert.zeffyFormPath && (
+                            {ticketsOpen(concert) && concert.zeffyFormPath && (
                               <a
                                 className="btn primary"
                                 href={`https://www.zeffy.com${concert.zeffyFormPath.replace(
@@ -295,7 +334,7 @@ export default function SeasonEventsPage() {
                       </div>
                     )}
 
-                    {concert.zeffyFormPath && (
+                    {concert.photoIsBanner && (
                       <div className="concert-photo-full">
                         <Image
                           src={concert.photo}
